@@ -13,12 +13,13 @@ def run(returns: pd.Series, invested: pd.Series, cost_bps: float = 5.0, cash_rat
     return pd.DataFrame({"weight": w, "strategy": strat, "buy_hold": returns})
 
 
-def summary(r: pd.Series) -> dict:
+def summary(r: pd.Series, cash: pd.Series | None = None) -> dict:
     r = r.dropna()
+    excess = r - (cash.reindex(r.index).fillna(0.0) if cash is not None else 0.0)
     wealth = (1 + r).cumprod()
     years = r.size / 252
     cagr = wealth.iloc[-1] ** (1 / years) - 1
     vol = r.std() * np.sqrt(252)
     dd = (wealth / wealth.cummax() - 1).min()
-    return {"cagr": float(cagr), "vol": float(vol), "sharpe": float(r.mean() / r.std() * np.sqrt(252)),
+    return {"cagr": float(cagr), "vol": float(vol), "sharpe": float(excess.mean() / excess.std() * np.sqrt(252)),
             "max_drawdown": float(dd), "calmar": float(cagr / abs(dd)) if dd < 0 else float("nan")}
