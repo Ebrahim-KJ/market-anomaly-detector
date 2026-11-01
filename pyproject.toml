@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "marketrisk"
+version = "0.2.0"
+description = "Leakage-free test of whether ML can warn of S&P 500 drawdowns better than a volatility rule."
+readme = "README.md"
+requires-python = ">=3.10"
+authors = [{ name = "Ebrahim Jahangiri" }]
+license = { text = "MIT" }
+dependencies = [
+  "numpy>=1.26",
+  "pandas>=2.0",
+  "scipy>=1.11",
+  "scikit-learn>=1.4",
+  "lightgbm>=4.0",
+  "matplotlib>=3.8",
+  "yfinance>=0.2.40",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
